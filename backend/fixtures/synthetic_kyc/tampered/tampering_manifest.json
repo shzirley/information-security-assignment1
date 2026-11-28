@@ -1,0 +1,46 @@
+{
+  "generated_at": "2026-11-28T17:46:22.230638+00:00",
+  "signer": "Budi Pratama",
+  "artifacts": {
+    "signed_valid.pdf": {
+      "status": "VALID",
+      "reasons": []
+    },
+    "tampered_content.pdf": {
+      "status": "INVALID",
+      "reasons": [
+        "Isi dokumen berubah: hash tidak sama dengan messageDigest."
+      ]
+    },
+    "tampered_contents_hex.pdf": {
+      "status": "MALFORMED",
+      "reasons": [
+        "Isi /Contents bukan CMS SignedData."
+      ]
+    },
+    "tampered_byterange.pdf": {
+      "status": "MALFORMED",
+      "reasons": [
+        "Nilai offset /ByteRange tidak valid atau tumpang tindih."
+      ]
+    },
+    "tampered_isa_append.pdf": {
+      "status": "MODIFIED_AFTER_SIGNING",
+      "reasons": [
+        "Ditemukan byte tambahan setelah tanda tangan (indikasi Incremental Saving Attack atau modifikasi lanjutan)."
+      ]
+    },
+    "tampered_transplant.pdf": {
+      "status": "INVALID",
+      "reasons": [
+        "Isi dokumen berubah: hash tidak sama dengan messageDigest."
+      ]
+    },
+    "tampered_truncated.pdf": {
+      "status": "MALFORMED",
+      "reasons": [
+        "Struktur berkas PDF tidak dapat dibaca: EOF marker not found"
+      ]
+    }
+  }
+}
