@@ -2,12 +2,12 @@
 #set document(title: "VELTRIX: Client-Side Digital Signatures and Tamper-Evident PDF Verification for Joint KYC Onboarding")
 #set page(
   paper: "a4",
-  margin: (top: 1.55cm, bottom: 1.55cm, left: 1.55cm, right: 1.55cm),
+  margin: (top: 1.35cm, bottom: 1.35cm, left: 1.45cm, right: 1.45cm),
   columns: 2,
 )
-#set columns(gutter: 0.6cm)
-#set text(font: "New Computer Modern", size: 9.5pt, lang: "en")
-#set par(justify: true, leading: 0.54em, spacing: 0.72em, first-line-indent: 0pt)
+#set columns(gutter: 0.55cm)
+#set text(font: "New Computer Modern", size: 9pt, lang: "en")
+#set par(justify: true, leading: 0.5em, spacing: 0.6em, first-line-indent: 0pt)
 
 // ---------- Headings ----------
 #set heading(numbering: "1.1")
@@ -189,4 +189,14 @@ Because signed KYC forms govern bank account authorization, adversaries target p
 
 // ==================================================
 #heading(numbering: none)[AI Usage Disclosure]
-AI tools assisted with RFC 8017 / RFC 5652 cross-checks, ISO 32000 incremental-update debugging, security test drafting, and report formatting; all cryptographic code and empirical results were executed and checked by the team. Conversation link: #link("https://TODO-paste-shared-conversation-url") (TODO: replace before submission, then attach the screenshot).
+AI tools (Antigravity IDE & ChatGPT) assisted with RFC 8017 / RFC 5652 cross-checks, ISO 32000 incremental-update debugging, security test drafting, and report formatting; all cryptographic code and empirical results were executed and checked by the team.
+
+#figure(
+  grid(
+    columns: (1fr, 1fr),
+    column-gutter: 4pt,
+    image("ai_conversation_maleka_1.jpg", width: 100%),
+    image("ai_conversation_maleka_2.jpg", width: 100%),
+  ),
+  caption: [AI assistance conversation transcripts (Antigravity IDE — Assignment 3 security & verification).],
+) <fig:ai-screenshot>

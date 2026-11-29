@@ -300,4 +300,4 @@ Tes `test_t18_pdfsig_compatibility` akan di-*skip* bila `pdfsig` (poppler) tidak
 
 - Kompatibilitas Adobe/Foxit/`pdfsig` pada `VERIFICATION.md` belum direproduksi di mesin ini. Lengkapi dengan screenshot E04–E07.
 - `VERIFICATION.md` §1 menyebut CA RSA-4096 dan Next.js 14; kode memakai RSA-3072 (`pki.py`) dan Next.js 16. Minta Jorell menyamakan.
-- Tautan percakapan AI di `report/assignment3.typ` masih `TODO` dan harus diisi sebelum dikumpulkan.
+- Tangkapan layar percakapan AI Maleka sudah dilampirkan di `report/ai_conversation_maleka_1.jpg`, `report/ai_conversation_maleka_2.jpg` (tertanam di `report/assignment3.typ`), serta salinannya di `docs/assignment-3/screenshots/ai-maleka-1.jpg` dan `ai-maleka-2.jpg`. Jika ada tautan share tambahan dari anggota lain, tambahkan pada bagian *AI Usage Disclosure* sebelum dikumpulkan.
