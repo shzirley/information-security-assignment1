@@ -5,6 +5,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { constants, createHash, generateKeyPairSync, randomBytes, sign, verify } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import {
   digestByteRange, emsaPkcs1v15Encode, loadPrivateKeyParams, messageDigestOf, rsavp1,
   signHash, signPopChallenge, signSignedAttrs,
@@ -72,4 +74,25 @@ test('ByteRange digest and messageDigest extraction', async () => {
   await assert.rejects(digestByteRange(pdf, [0, 14, 20, 1]), /ByteRange/);
   const attr = Buffer.concat([Buffer.from('310b', 'hex'), Buffer.from('06092a864886f70d01090431220420', 'hex'), expected]);
   assert.deepEqual(Buffer.from(messageDigestOf(attr)), expected);
+});
+
+test('shared Python RSASSA-PKCS1-v1_5 vectors match TypeScript byte-for-byte (M3-SEC-01)', async () => {
+  const vectorsPath = resolve(import.meta.dirname, '../../backend/tests/fixtures/signature_vectors.json');
+  const data = JSON.parse(readFileSync(vectorsPath, 'utf8'));
+  const { params, fingerprint: fp } = await loadPrivateKeyParams(data.private_key_pkcs8_pem);
+  assert.equal(fp, data.spki_sha256);
+
+  for (const vec of data.vectors) {
+    const hash = Buffer.from(vec.sha256_hex, 'hex');
+    const em = emsaPkcs1v15Encode(new Uint8Array(hash), params.k);
+    assert.equal(Buffer.from(em).toString('hex'), vec.emsa_hex);
+    const sig = signHash(new Uint8Array(hash), params);
+    assert.equal(Buffer.from(sig).toString('base64'), vec.signature_b64);
+  }
+
+  const popSig = await signPopChallenge(
+    { userId: data.pop_vector.user_id, challenge: data.pop_vector.challenge_b64, fingerprint: data.spki_sha256 },
+    data.private_key_pkcs8_pem,
+  );
+  assert.equal(popSig, data.pop_vector.signature_b64);
 });
