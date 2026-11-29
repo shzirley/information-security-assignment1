@@ -194,7 +194,7 @@ Melanjutkan Backend API Assignment 2 yang telah dibangun oleh Jahhaza (`backend/
 ### A. M-A2-01: Client-Side Web Crypto Engine (`frontend/src/lib/sharing-crypto.ts`)
 
 * **Pembangkitan Kunci RSA-2048 di Browser:** Menggunakan Web Crypto API (`RSA-OAEP` + `SHA-256`) untuk membuat pasangan kunci asimetris secara lokal.
-* **Isolasi Private Key:** Hanya *Public Key* (format SPKI PEM) yang dikirim ke server (`PUT /api/v1/keys/me`). *Private Key* (format PKCS#8 PEM) disimpan secara lokal di browser dan tersedia opsi unduh cadangan `.pem` (**tidak pernah dikirim ke server**).
+* **Isolasi Private Key:** Hanya *Public Key* (format SPKI PEM) yang dikirim ke server (`PUT /api/v1/keys/me`). *Private Key* (format PKCS#8 PEM) diunduh sekali sebagai berkas `.pem` milik pengguna dan **tidak pernah dikirim ke server maupun disimpan di `localStorage`** (mencegah pencurian lewat XSS).
 * **Dekripsi Paket `VELTRIX-SHARE-1.`:** Membongkar paket teks yang diterima dari WhatsApp/Email dan mendekripsi `ek` menggunakan *Private Key* lokal untuk mengekstrak kunci simetris AES-256 (32 byte).
 
 ### B. M-A2-02: Frontend Data Sharing UI & Pratinjau In-Memory (`/applicant/sharing`)
@@ -241,3 +241,63 @@ $env:PYTHONIOENCODING="utf-8"
 cd ..\frontend
 npm.cmd run typecheck
 ```
+
+---
+
+## 6. Assignment 3: Digital Signature (Cryptography & Security)
+
+Bagian Maleka pada Assignment 3 adalah kriptografi tanda tangan dan bukti keamanannya. Modul PDF (`pdf_signing.py`, `pdf_verify.py`) dan skrip E2E milik Jorell; endpoint dan migrasi `0004` milik Jahhaza.
+
+### A. Deliverables
+
+| ID | Berkas | Isi |
+|---|---|---|
+| M3-SEC-01 | `backend/kyc/signature_rsa.py` | RSASSA-PKCS1-v1_5/SHA-256 buatan tim: `emsa_pkcs1_v15_encode`, `rsasp1` (CRT + blinding), `rsavp1`, `sign_pkcs1_v15` (hasil diverifikasi ulang sebelum dikembalikan), `verify_with` (encode-then-compare) |
+| M3-SEC-01 | `backend/scripts/make_signature_vectors.py` | Membuat `backend/tests/fixtures/signature_vectors.json` (RSA-3072 sintetis, 5 pesan, 1 vektor PoP) |
+| M3-SEC-02 | `backend/kyc/cms.py` | CMS SignedData detached: `build_signed_attrs`, `build_signed_data`, `parse_and_verify` |
+| M3-SEC-03 | `backend/kyc/pki.py` | VELTRIX Demo CA (kunci dibungkus KEK + AAD `ca-key`), PoP, sertifikat X.509 v3, `verify_chain` |
+| M3-SEC-04 | `backend/tests/test_signature_security.py` | 6 tes keamanan dan audit forensik (lihat bagian C) |
+| M3-SEC-04 | `backend/scripts/check_signature_security.py` | CLI pemeriksa interaktif: 6 self-check kriptografi + inspeksi berkas PDF apa pun |
+| M3-SEC-04 | `frontend/tests/signing-crypto.unit.mjs` | Tes silang TypeScript terhadap `signature_vectors.json` |
+| M3-SEC-05 | `docs/decisions/ADR_DIGITAL_SIGNATURE.md` | Keputusan D1–D13, bukti, dan batasan |
+| Laporan | `report/assignment3.typ` | Draf laporan 2 halaman (terkompilasi, 2 halaman) |
+
+### B. Cara menjalankan pemeriksa (Windows, dari folder `backend`)
+
+```powershell
+# 1. Bangun ulang vektor uji bersama (hanya bila perlu; hasilnya sudah ada di repo)
+.\.venv\Scripts\python.exe scripts/make_signature_vectors.py
+
+# 2. Tes keamanan Maleka
+.\.venv\Scripts\python.exe -m pytest tests/test_signature_security.py -v
+
+# 3. Seluruh tes Assignment 3 (aktifkan OpenSSL agar tes CMS-OpenSSL tidak di-skip)
+$env:PATH = "C:\Program Files\Git\usr\bin;" + $env:PATH
+.\.venv\Scripts\python.exe -m pytest tests/test_signature_security.py tests/test_signature_crypto.py tests/test_signature_backend.py tests/test_signature_pdf.py tests/test_pdf_signing.py tests/test_pdf_verify.py -v
+
+# 4. Skenario E01-E12 end-to-end
+$env:PYTHONIOENCODING = "utf-8"
+.\.venv\Scripts\python.exe scripts/verify_assignment3_e2e.py
+
+# 5. Sisi browser (dari folder frontend): tes silang TS terhadap vektor Python
+npm.cmd run test:signing
+```
+
+Tes `test_t18_pdfsig_compatibility` akan di-*skip* bila `pdfsig` (poppler) tidak terpasang. Hasilnya bukan bukti kompatibilitas.
+
+### C. Logika setiap pemeriksa
+
+| Tes | Yang diperiksa | Kenapa gagal berarti ada celah |
+|---|---|---|
+| `test_shared_vectors_match_own_rsassa_and_pycryptodome` | Signature buatan tim, `pycryptodome` `pkcs1_15`, dan isi JSON harus identik byte demi byte | RSASSA PKCS#1 v1.5 deterministik; satu byte berbeda berarti encoding atau CRT salah |
+| `test_verifier_rejects_bitflip_out_of_range_wrong_length_and_weak_inputs` | Bit-flip, pesan lain, $s = n$, panjang salah, $e = 3$, hash bukan 32 byte, kunci 1024 bit, dan kunci $e = 3$ ditolak | Verifier longgar memungkinkan pemalsuan Bleichenbacher (R6) |
+| `test_ca_private_key_kek_wrapping_and_aad_tamper_rejected` | Kunci CA terbungkus tidak memuat header PEM; KEK salah atau `id` CA diganti gagal | Salinan database saja tidak boleh cukup untuk menerbitkan sertifikat (R1) |
+| `test_pop_rejects_cross_user_substitution_and_wrong_key` | PoP hanya valid untuk `user_id` dan kunci yang sama | Orang lain tidak boleh mendaftarkan kunci atas nama Budi (R4) |
+| `test_cms_rejects_certificate_substitution_attack` | CMS dengan sertifikat yang ditukar menjadi `INVALID` | `signingCertificateV2` mengikat tanda tangan ke satu sertifikat (R3) |
+| `test_t17_forensic_db_and_log_zero_secret_zero_plaintext_pdf` | Setelah alur sign nyata: tidak ada private key di tabel, tidak ada `%PDF-` di ciphertext, sesi ditandai `used_at`, log tidak memuat PEM, signature, atau PDF | Bukti zero-knowledge dan zero-plaintext at rest (T17, E12) |
+
+### D. Catatan jujur
+
+- Kompatibilitas Adobe/Foxit/`pdfsig` pada `VERIFICATION.md` belum direproduksi di mesin ini. Lengkapi dengan screenshot E04–E07.
+- `VERIFICATION.md` §1 menyebut CA RSA-4096 dan Next.js 14; kode memakai RSA-3072 (`pki.py`) dan Next.js 16. Minta Jorell menyamakan.
+- Tautan percakapan AI di `report/assignment3.typ` masih `TODO` dan harus diisi sebelum dikumpulkan.

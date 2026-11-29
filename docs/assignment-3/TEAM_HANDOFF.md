@@ -173,9 +173,10 @@ cd backend
 | Generator Tampering (`make_tampered_pdfs.py`) | Jorell | **SELESAI** | 7 artefak PDF terbentuk |
 | Verifikasi End-to-End E01–E12 | Jorell | **SELESAI** | Seluruh skenario lolos |
 | Dokumen Laporan Verifikasi (`VERIFICATION.md`) | Jorell | **SELESAI** | Matriks kompatibilitas §3.3 terisi |
-| Architecture Decision Record (ADR) | Maleka | *In Progress* | Susun `docs/assignment-3/ADR_DIGITAL_SIGNATURE.md` |
+| Architecture Decision Record (ADR) | Maleka | **SELESAI** | `docs/decisions/ADR_DIGITAL_SIGNATURE.md` (D1–D13). Bukti kompatibilitas reader belum direproduksi; butuh screenshot E04–E07 |
+| Shared Vectors & Forensic Security Suite (`M3-SEC-01`/`04`) | Maleka | **SELESAI** | `backend/scripts/make_signature_vectors.py`, `backend/tests/test_signature_security.py` (6 tes), tes silang Python ↔ TS di `signing-crypto.unit.mjs`. Cara pakai: `docs/assignment-1/handoffs/HANDOFF_MALEKA_TO_TEAM.md` §6 |
 | Pengambilan Tangkapan Layar UI Live | Angela & Jorell | *Pending* | Ambil screenshot UI sesuai daftar E01–E12 |
-| Penyusunan Laporan Akhir Typst (`report/assignment3.typ`) | Jorell & Maleka | *Pending* | Dikerjakan setelah seluruh demo siap (maks. 2 hal A4) |
+| Penyusunan Laporan Akhir Typst (`report/assignment3.typ`) | Jorell & Maleka | **DRAF SIAP** | Terkompilasi, 2 halaman. Tinggal isi tautan percakapan AI dan lampirkan screenshot reader |
 | Latihan Presentasi & Demo Sistem | Seluruh Tim | *Pending* | Jadwalkan sebelum pengumpulan |
 
 ---
