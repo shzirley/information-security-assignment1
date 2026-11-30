@@ -100,7 +100,7 @@ Tabel berikut memetakan 18 skenario uji end-to-end yang disepakati untuk membukt
 | **E2E-14** | PASSED | 1 byte ciphertext profil diubah di SQLite → pengambilan ditolak HTTP 500 INTEGRITY_CHECK_FAILED, tanpa plaintext | [e2e-14-tampered-ciphertext-rejected](screenshots/e2e-14-tampered-ciphertext-rejected.png) |
 | **E2E-15** | PASSED | Pemindaian byte mentah bankkyc.db + WAL untuk nama, NIK dummy, tanggal lahir, email, dan catatan revisi: PUPUT NUGROHO=tidak ada, DUMMY-2026-0001=tidak ada, 1950-01-27=tidak ada, puput@example.com=tidak ada, Tanggal lahir pada formu=tidak ada | Pemindaian byte (lihat catatan) |
 | **E2E-16** | PASSED | SHA-256 unduhan 22c4eb0af09cbe6a… vs berkas asli 22c4eb0af09cbe6a… | [e2e-16-owner-download](screenshots/e2e-16-owner-download.png) |
-| **E2E-17** | PASSED | Halaman benchmark menjalankan eksperimen nyata; GET /lab/runs HTTP 200, 3 run tersimpan | [e2e-17-benchmark-live-run](screenshots/e2e-17-benchmark-live-run.png) |
+| **E2E-17** | PASSED | Halaman benchmark menjalankan eksperimen nyata; GET /lab/runs HTTP 200, 3 run tersimpan. Screenshot diambil ulang 30 Nov 2026 setelah perbaikan A-FE-04: throughput dari backend (MiB/s), ukuran fixture asli, catatan MP4 kecil, label cipher-core, dan lingkungan tes | [e2e-17-benchmark-live-run](screenshots/e2e-17-benchmark-live-run.png) |
 | **E2E-18** | PASSED | Setelah backend di-restart: status RESUBMITTED, 14 entri jejak, 4 versi bukti tetap ada | [e2e-18-after-backend-restart](screenshots/e2e-18-after-backend-restart.png) |
 
 ### Temuan

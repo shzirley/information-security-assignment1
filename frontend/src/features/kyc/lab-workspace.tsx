@@ -30,12 +30,7 @@ const fixtureLabels: Record<string, string> = {
   'video-mp4': 'Video verifikasi sintetis / MP4',
 };
 
-const fixtureSizes: Record<string, number> = {
-  'personal-json': 1200,
-  'identity-png': 3184,
-  'document-pdf': 48000,
-  'video-mp4': 2500000,
-};
+const byteLabel = (n: number) => (n >= 1024 ? `${(n / 1024).toLocaleString('id-ID', { maximumFractionDigits: 1 })} KB` : `${n} B`);
 
 export function LabWorkspace({ kind }: { kind: LabRun['kind'] }) {
   const [fixture, setFixture] = useState('personal-json');
@@ -65,8 +60,6 @@ export function LabWorkspace({ kind }: { kind: LabRun['kind'] }) {
       }
     }
   }, [history.data, selected, kind]);
-
-  const approxBytes = fixtureSizes[selected?.fixture ?? fixture] || 4000;
 
   return (
     <>
@@ -141,6 +134,9 @@ export function LabWorkspace({ kind }: { kind: LabRun['kind'] }) {
             <Zap size={15} aria-hidden="true" />Metrik: Median + IQR (Interquartile Range)
           </span>
           <span>
+            <Info size={15} aria-hidden="true" />Cipher-core benchmark: hanya waktu cipher, bukan waktu respons endpoint
+          </span>
+          <span>
             <Cpu size={15} aria-hidden="true" />Algoritma: AES-GCM · DES-CBC · RC4 · Pipeline
           </span>
         </div>
@@ -160,8 +156,16 @@ export function LabWorkspace({ kind }: { kind: LabRun['kind'] }) {
               <span className="section-index">{selected.simulated ? 'SIMULASI / Bukan bukti fisik' : 'Hasil Pengukuran Aktual'}</span>
               <h2>{verification ? 'Kecocokan hasil pemulihan' : 'Analisis Komparatif Algoritma Cipher'}</h2>
               <p>
-                Fixture: <strong>{fixtureLabels[selected.fixture]}</strong> · {selected.repetitions} kali pengulangan terisolasi
+                Fixture: <strong>{fixtureLabels[selected.fixture]}</strong>
+                {selected.input_bytes != null && <> ({byteLabel(selected.input_bytes)})</>} · {selected.repetitions} kali pengulangan terisolasi
               </p>
+              {selected.environment && (
+                <p style={{ fontSize: '12px', color: 'var(--muted)', margin: '4px 0 0' }}>
+                  Lingkungan tes: Python {selected.environment.python} · {selected.environment.platform}
+                  {selected.environment.storage && <> · {selected.environment.storage}</>}
+                  {selected.methodology_version && <> · {selected.methodology_version}</>} · {dateLabel(selected.created_at)}
+                </p>
+              )}
             </div>
             <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
               <Button variant="secondary" busy={exportRun.isPending} onClick={() => exportRun.mutate()}>
@@ -171,6 +175,12 @@ export function LabWorkspace({ kind }: { kind: LabRun['kind'] }) {
             </div>
           </div>
           {exportRun.error && <ErrorState error={exportRun.error} />}
+          {selected.fixture === 'video-mp4' && (
+            <div className="inline-note" style={{ margin: '0 24px 16px' }}>
+              Fixture MP4 ini hanya {selected.input_bytes != null ? byteLabel(selected.input_bytes) : '~8,5 KB'}, jauh lebih kecil dari video KYC
+              sungguhan (10–30 MiB). Angkanya tidak mewakili dan tidak bisa diekstrapolasi ke video dunia nyata.
+            </div>
+          )}
 
           {/* Tab Navigation for Benchmark Visualizations */}
           <div style={{ display: 'flex', gap: '8px', padding: '0 24px', borderBottom: '1px solid var(--border)', background: 'var(--surface)' }}>
@@ -262,7 +272,6 @@ export function LabWorkspace({ kind }: { kind: LabRun['kind'] }) {
                 {(() => {
                   const maxMs = Math.max(...selected.rows.map(r => Math.max(r.encrypt_ms, r.decrypt_ms)), 0.01);
                   return selected.rows.map(r => {
-                    const encThroughput = r.encrypt_ms > 0 ? (approxBytes / 1024 / (r.encrypt_ms / 1000)).toFixed(1) : '0';
                     return (
                       <div
                         key={r.algorithm}
@@ -280,7 +289,7 @@ export function LabWorkspace({ kind }: { kind: LabRun['kind'] }) {
                         <div>
                           <div style={{ fontSize: '13px', fontWeight: 600 }}>{r.algorithm}</div>
                           <div style={{ fontSize: '11px', color: 'var(--muted)', marginTop: '2px' }}>
-                            {r.algorithm === 'AES-GCM'
+                            {r.algorithm === 'AES-256-GCM'
                               ? 'AEAD / NIST Standard'
                               : r.algorithm === 'DES-CBC'
                               ? 'Legacy 56-bit CBC'
@@ -289,7 +298,8 @@ export function LabWorkspace({ kind }: { kind: LabRun['kind'] }) {
                               : 'Envelope Multi-pass'}
                           </div>
                           <div style={{ fontSize: '10px', color: '#6366f1', marginTop: '4px', fontWeight: 500 }}>
-                            Throughput: ~{encThroughput} KB/s
+                            Throughput enkripsi:{' '}
+                            {r.throughput_mib_s != null ? `${r.throughput_mib_s.toLocaleString('id-ID', { maximumFractionDigits: 1 })} MiB/s` : 'tidak diukur'}
                           </div>
                         </div>
 
@@ -546,7 +556,7 @@ export function LabWorkspace({ kind }: { kind: LabRun['kind'] }) {
                 </thead>
                 <tbody>
                   {selected.rows.map(row => {
-                    const isAes = row.algorithm === 'AES-GCM';
+                    const isAes = row.algorithm === 'AES-256-GCM';
                     const isDes = row.algorithm === 'DES-CBC';
                     const isRc4 = row.algorithm === 'RC4';
 

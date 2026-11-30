@@ -48,7 +48,10 @@ export type CaseAction = 'submit' | 'resubmit' | 'withdraw' | 'start-review' | '
 export interface LabRun {
   id: string; kind: 'benchmark' | 'verification'; fixture: string; repetitions: number; warmups: number;
   status: 'completed'; simulated: boolean; created_at: string;
-  rows: Array<{ algorithm: string; encrypt_ms: number; decrypt_ms: number; iqr_ms: number; overhead_bytes: number; round_trip_ok: boolean }>;
+  // Optional: simulated runs and runs stored by older builds do not have them.
+  input_bytes?: number; methodology_version?: string;
+  environment?: { python: string; platform: string; machine: string; storage?: string; timer_scope: string; video_scope: string };
+  rows: Array<{ algorithm: string; encrypt_ms: number; decrypt_ms: number; iqr_ms: number; overhead_bytes: number; round_trip_ok: boolean; throughput_mib_s?: number | null }>;
 }
 export const editable = (status: CaseStatus) => status === 'DRAFT' || status === 'NEEDS_REVISION';
 export const evidenceFor = (application: Application, category: EvidenceCategory) => application.evidence.filter(e => e.category === category && e.required !== false).sort((a, b) => b.version - a.version)[0];
