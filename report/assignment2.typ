@@ -203,10 +203,15 @@ All 11 automated pytest test suites (implementing security assertions T01--T14) 
 
 // ==================================================
 #heading(numbering: none)[AI Usage Disclosure]
-AI assistance was utilized for cryptographic threat modeling, drafting synthetic Indonesian fixtures, structuring test harnesses, and refining academic typography. Conversation link: #link("https://chatgpt.com/share/6ae0c90d-b31c-83ec-8656-8472146a7e7e").
+AI assistance (ChatGPT & Antigravity IDE) was utilized for cryptographic threat modeling, drafting synthetic Indonesian fixtures, structuring test harnesses, and refining academic typography. Conversation link: #link("https://chatgpt.com/share/6ae0c90d-b31c-83ec-8656-8472146a7e7e").
 
-/*#figure(
-  image("ai_conversation_screenshot.jpeg", width: 95%),
-  caption: [AI interaction transcript for Assignment 2 design and verification.],
+#figure(
+  grid(
+    columns: (1fr, 1fr, 1fr),
+    column-gutter: 3.5pt,
+    image("ai_conversation_a2_maleka_1.jpg", width: 100%),
+    image("ai_conversation_a2_maleka_2.jpg", width: 100%),
+    image("ai_conversation_a2_maleka_3.jpg", width: 100%),
+  ),
+  caption: [AI interaction transcripts for Assignment 2 design, sharing flow, and security verification.],
 ) <fig:ai-screenshot>
-*/

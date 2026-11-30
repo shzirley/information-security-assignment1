@@ -74,3 +74,4 @@ Seluruh 6 tahap simulasi (Registrasi & Keypair RSA → Request Akses → Approve
 * `npm.cmd run typecheck` (`tsc --noEmit`): **PASSED (0 errors)**.
 * Halaman baru: `/applicant/sharing` (`frontend/src/features/kyc/sharing-workspace.tsx`) + modul Web Crypto (`frontend/src/lib/sharing-crypto.ts`).
 * Alur lengkap E01–E10 di browser sungguhan, beserta screenshot: [VERIFICATION.md](../assignment-2/VERIFICATION.md).
+* Tangkapan layar percakapan AI Maleka untuk Assignment 2: [`ai-maleka-1.jpg`](../assignment-2/screenshots/ai-maleka-1.jpg), [`ai-maleka-2.jpg`](../assignment-2/screenshots/ai-maleka-2.jpg), dan [`ai-maleka-3.jpg`](../assignment-2/screenshots/ai-maleka-3.jpg) (juga tertanam di [`report/assignment2.typ`](../../report/assignment2.typ)).

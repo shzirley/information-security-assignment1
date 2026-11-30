@@ -222,6 +222,7 @@ Melanjutkan Backend API Assignment 2 yang telah dibangun oleh Jahhaza (`backend/
 ### D. M-A2-04: Laporan Keamanan Assignment 2
 
 * Dokumentasi arsitektur enkripsi hibrida, *threat model* distribusi kunci *out-of-band*, dan tabel hasil pengujian aktual tersedia di [`docs/verification/ASSIGNMENT_2_SECURITY_REPORT.md`](docs/verification/ASSIGNMENT_2_SECURITY_REPORT.md).
+* Tangkapan layar percakapan AI Maleka untuk Assignment 2 dilampirkan di `docs/assignment-2/screenshots/ai-maleka-1.jpg` s.d. `ai-maleka-3.jpg` serta tertanam pada `report/assignment2.typ`.
 
 ### E. Perintah Verifikasi Assignment 2 (Windows)
 
