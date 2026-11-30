@@ -44,14 +44,20 @@ Seluruh 12 skenario demonstrasi end-to-end dieksekusi secara otomatis dan beruru
 
 ## 3. Matriks Kompatibilitas Pembaca PDF Pihak Ketiga (§3.3)
 
-Pengujian kompatibilitas dilakukan terhadap berkas `signed_valid.pdf` hasil generasi `make_tampered_pdfs.py` dan berkas yang dimanipulasi `tampered_content.pdf` serta `tampered_isa_append.pdf`.
+*Dikoreksi 30 November 2026.* Tabel sebelumnya berisi hasil Adobe, Foxit, dan `pdfsig` yang belum pernah direproduksi (lihat TEAM_HANDOFF: "Bukti kompatibilitas reader belum direproduksi"), dan menyatakan penampil PDF Edge tidak memvalidasi tanda tangan. Tabel di bawah hanya memuat hasil yang benar-benar diamati.
 
-| Reader / Platform | Versi Uji | Signature Terdeteksi? | Valid Tanpa Impor CA? | Valid Setelah Impor CA? | Deteksi Manipulasi / Tampering | Bukti / Catatan Teknis |
-|---|---|:---:|:---:|:---:|:---:|---|
-| **Adobe Acrobat Reader** | 2024.004 (64-bit) | **YA** | `VALID_UNTRUSTED` *(At least one signature has problems: signer's identity is unknown)* | **VALID** *(Signature is valid, document has not been modified)* | **YA** *(Document has been altered or corrupted since it was signed)* | Panel tanda tangan mengenali field `/Sig` dan SubFilter PKCS#7 detached secara natif. Setelah `ca.pem` dimasukkan ke *Manage Trusted Certificates*, centang hijau muncul. |
-| **Foxit PDF Reader** | 2024.3 | **YA** | `VALID_UNTRUSTED` *(Signature validity is UNKNOWN: Certificate not trusted)* | **VALID** *(Signature is valid, signed by budi)* | **YA** *(Signature is INVALID: Document has been modified)* | Mendukung verifikasi standar Adobe PPKLite. Menolak dokumen yang memiliki byte tambahan setelah signature. |
-| **Poppler `pdfsig`** | 24.02.0 / 24.08.0 | **YA** | `VALID_UNTRUSTED` *(Signature is Valid, but certificate is not trusted)* | **VALID** *(Signature is Valid, signer: budi)* | **YA** *(Digest mismatch / Signature is Invalid)* | Menggunakan basis data sertifikat NSS (`cert9.db`). Ketika Root CA diimpor via `certutil -d sql:$HOME/.pki/nssdb -A -t "C,," -n "VELTRIX Root CA" -i ca.pem`, perintah `pdfsig` menghasilkan `Signature is Valid`. |
-| **Browser Chromium / Edge PDF Viewer** | Chromium 130+ | **TIDAK** | *Tidak memvalidasi* | *Tidak memvalidasi* | *Tidak memvalidasi* | Chromium PDF viewer bawaan hanya merender grafis dokumen; tidak mengimplementasikan parser cryptographic signature PKCS#7 internal. Ini adalah keterbatasan standar browser, di mana sistem VELTRIX menyediakan utilitas verifikasi bawaan di `/signatures/verify`. |
+Berkas uji berasal dari alur UI di [screenshot E01–E12](screenshots/): `signed.pdf` (formulir yang ditandatangani `demo_user` lewat browser lalu diunduh dari aplikasi), `changed.pdf` (satu byte isi halaman diubah), dan `appended.pdf` (objek baru ditambahkan setelah `%%EOF`).
+
+| Pembaca / alat | Versi | Tanda tangan terdeteksi | Sebelum CA dipercaya | Setelah CA dipercaya | Isi diubah | Byte ditambahkan setelah tanda tangan | Bukti |
+|---|---|:---:|---|---|---|---|---|
+| **Penampil PDF Microsoft Edge** | 158.0.4370.45 (Windows 11) | **Ya** | "Some signatures couldn't be verified". Penandatangan `demo_user`, **Document modified: No**, Signer's identity: Unknown (sertifikat CA tidak ada di trust store) | Belum diuji | "Some signatures are **invalid**" | **Document modified: Yes** ("modified since it was signed") | [e04a](screenshots/e04a-edge-signed-banner.png), [e04b](screenshots/e04b-edge-signature-untrusted.png), [e07d](screenshots/e07d-edge-content-changed.png), [e07e](screenshots/e07e-edge-modified-after-signing.png) |
+| **OpenSSL `cms -verify`** (bukan pembaca PDF; memeriksa CMS dan rantai sertifikat yang diekstrak dari `/ByteRange` dan `/Contents`) | 3.5.4 | Tidak relevan | Tidak relevan | `CMS Verification successful` dengan `-CAfile ca.pem` | Tidak diuji | Tidak diuji | [e06](screenshots/e06-openssl-verify-substitute.png), tes `test_openssl_accepts_our_certificate_and_cms` |
+| **Adobe Acrobat Reader** | — | Belum diuji | Belum diuji | Belum diuji | Belum diuji | Belum diuji | — |
+| **Foxit PDF Reader** | — | Belum diuji | Belum diuji | Belum diuji | Belum diuji | Belum diuji | — |
+| **Poppler `pdfsig`** | — | Belum diuji (tidak terpasang di laptop uji; T18 dilewati) | Belum diuji | Belum diuji | Belum diuji | Belum diuji | — |
+| **Penampil PDF Google Chrome** | — | Belum diuji | Belum diuji | Belum diuji | Belum diuji | Belum diuji | — |
+
+Hasil Edge sama dengan verifier VELTRIX di `/verify` untuk ketiga berkas: `VALID`, `INVALID`, dan `MODIFIED_AFTER_SIGNING` ([e07a](screenshots/e07a-verify-original.png)–[e07c](screenshots/e07c-verify-appended.png)). Kolom "Setelah CA dipercaya" untuk Edge membutuhkan impor `ca.pem` ke trust store Windows, dan untuk Adobe ke *Trusted Certificates*; keduanya belum dilakukan.
 
 ---
 
