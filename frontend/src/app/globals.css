@@ -699,7 +699,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 100px; }
 .share-key + .share-key, .share-key + .scope-card { margin-top: 20px; }
 .signature-result { margin-top: 20px; }
 .signature-result > p { font-size: 13px; margin: 12px 0 0; }
-.signature-reasons { font-size: 12px; line-height: 1.7; padding-left: 18px; margin: 0 0 12px; }
+.signature-reasons { list-style: disc; font-size: 12px; line-height: 1.7; padding-left: 18px; margin: 0 0 12px; }
 .signature-steps { list-style: decimal; font-size: 12px; line-height: 1.8; padding-left: 18px; margin: 0 0 20px; }
 .signature-key-field { margin-top: 16px; }
 .share-fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
