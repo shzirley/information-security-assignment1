@@ -3,7 +3,7 @@
 // ============================================================
 
 // ---------- Toggle: set to true once ai_conversation_screenshot.jpeg is in report/ ----------
-#let has-ai-screenshot = false
+#let has-ai-screenshot = true
 
 // ---------- Warna (sama dengan definisi xcolor di LaTeX) ----------
 #let ink    = rgb("#17253A")
@@ -104,7 +104,7 @@
     text(size: 8pt)[
       *Code:* #link("https://github.com/shzirley/information-security-assignment1")[github.com/shzirley/information-security-assignment1]
       #h(1em)
-      *AI transcript:* #link("https://chatgpt.com/share/6ae0c90d-b31c-83ec-8656-8472146a7e7e")[shared conversation]
+      *AI transcript:* #link("https://app.notion.com/p/tugas3-convo-428c81a95b6380a88e0ed13ac0f88f30")[Claude Code conversation]
     ]
     v(9pt)
     line(length: 100%, stroke: 0.8pt + accent)
@@ -223,12 +223,12 @@ Any byte appended beyond boundary $b + c$ immediately flags the file as `MODIFIE
 
 // ==================================================
 #heading(numbering: none)[AI Usage Disclosure]
-AI tools (Antigravity IDE & ChatGPT) assisted with RFC 8017 / RFC 5652 cross-checks, ISO 32000 incremental-update byte offsets, security test drafting, and report formatting. Conversation links and transcripts were reviewed by the team.
+AI tools (Antigravity IDE, ChatGPT, Claude Code) assisted with RFC 8017 / RFC 5652 cross-checks, ISO 32000 byte offsets, the signing frontend, test drafting, `E01`--`E12` evidence, and formatting; the team reviewed and tested all output (@fig:ai-screenshot). Transcript: #link("https://app.notion.com/p/tugas3-convo-428c81a95b6380a88e0ed13ac0f88f30")[Claude Code conversation].
 
 #if has-ai-screenshot [
   #figure(
-    image("ai_conversation_screenshot.jpeg", width: 95%),
-    caption: [AI interaction transcript for Assignment 3 verification.],
+    image("ai_conversation_screenshot.png", width: 90%),
+    caption: [Excerpt from the Claude Code session: interpreting the Assignment 3 task allocation.],
   ) <fig:ai-screenshot>
 ] else [
   #align(center)[

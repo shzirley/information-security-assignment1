@@ -3,7 +3,7 @@
 // ============================================================
 
 // ---------- Toggle: set to true once ai_conversation_screenshot.jpeg is in report/ ----------
-#let has-ai-screenshot = false
+#let has-ai-screenshot = true
 
 // ---------- Warna (sama dengan definisi xcolor di LaTeX) ----------
 #let ink    = rgb("#17253A")
@@ -104,7 +104,7 @@
     text(size: 8pt)[
       *Code:* #link("https://github.com/shzirley/information-security-assignment1")[github.com/shzirley/information-security-assignment1]
       #h(1em)
-      *AI transcript:* #link("https://chatgpt.com/share/6ae0c90d-b31c-83ec-8656-8472146a7e7e")[shared conversation]
+      *AI transcript:* #link("https://app.notion.com/p/tugas-3-428c81a95b638025ba0cdca89449e9c0")[Claude Code conversation]
     ]
     v(10pt)
     line(length: 100%, stroke: 0.8pt + accent)
@@ -189,12 +189,12 @@ No unencrypted symmetric keys reside at rest in `bankkyc.db`. Transit armoring g
 
 // ==================================================
 #heading(numbering: none)[AI Usage Disclosure]
-AI assistance was utilized for cryptographic threat modeling, drafting synthetic Indonesian fixtures, structuring test harnesses, and refining academic typography. Conversation link: #link("https://chatgpt.com/share/6ae0c90d-b31c-83ec-8656-8472146a7e7e")[chatgpt.com/share/6ae0c90d...].
+AI assistance was utilized for cryptographic threat modeling, drafting synthetic Indonesian fixtures, structuring test harnesses, and refining academic typography. Claude Code (Anthropic) was used to review and merge team branches, compare realistic Indonesian banking scenarios before settling on a student-organisation account, draft the implementation plan and task split, check the merged code against that plan (@fig:ai-screenshot), fix the three defects it found (private key kept in `localStorage`, draft cases blocked from sharing, MySQL key rotation), and run the sharing flow end to end in a browser; every change was reviewed and tested by the team. Conversations: #link("https://chatgpt.com/share/6ae0c90d-b31c-83ec-8656-8472146a7e7e")[ChatGPT] and #link("https://app.notion.com/p/tugas-3-428c81a95b638025ba0cdca89449e9c0")[Claude Code transcript].
 
 #if has-ai-screenshot [
   #figure(
-    image("ai_conversation_screenshot.jpeg", height: 1.8cm, fit: "contain"),
-    caption: [AI interaction transcript for Assignment 2 verification.],
+    image("ai_conversation_screenshot.png", width: 90%),
+    caption: [Excerpt from the Claude Code session: checking the merged sharing code against the Assignment 2 plan. The private key found in `localStorage` was moved to a user-held `.pem` file.],
   ) <fig:ai-screenshot>
 ] else [
   #align(center)[
