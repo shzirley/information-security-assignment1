@@ -9,6 +9,8 @@ Specifications, brand references, setup guides, and verification records for VEL
 3. Use the [frontend PRD](prd/VELTRIX_BankKYC_FE_PRD.md) and [backend PRD](prd/VELTRIX_BankKYC_BE_PRD.md) together when changing screens, permissions, or API contracts.
 4. Check the [verification report](verification/VERIFIKASI.md) for measured results, test environments, and remaining coverage. Requirements and historical audit records are not proof of current implementation.
 5. For data sharing (Assignment 2), read the [scenario](assignment-2/ASSIGNMENT_2_SCENARIO_OPTIONS.md), then the [end-to-end evidence](assignment-2/VERIFICATION.md).
+6. For PDF digital signatures (Assignment 3), read the [progress summary](assignment-3/PROGRESS.md), then the [plan](assignment-3/ASSIGNMENT_3_IMPLEMENTATION_PLAN.md) and the [end-to-end evidence](assignment-3/VERIFICATION.md).
+7. The final two-page reports for each assignment are in [`report/`](../report/); corrections to them are listed in [PERBAIKAN_LAPORAN_JORELL.md](../report/PERBAIKAN_LAPORAN_JORELL.md).
 
 ## Documentation map
 
@@ -21,7 +23,8 @@ Specifications, brand references, setup guides, and verification records for VEL
 | `references/` | [Assignment image 1](references/ki1.jpeg), [assignment image 2](references/ki2.jpeg), [brand identity board](<references/Veltrix Secure Brand Identity Board.png>) | Original materials supplied for this project |
 | `assignment-1/` | [Revision task distribution](assignment-1/VELTRIX_Assignment1_Revision_Task_Distribution.md), [acceptance checklist](assignment-1/REVISION_ACCEPTANCE_CHECKLIST.md), [OCR evaluation](assignment-1/OCR_EVALUATION.md), [Jorell work notes](assignment-1/JORELL_WORK_INSTRUCTIONS_AND_REFERENCE.md), handoffs from [Jahhaza](assignment-1/handoffs/HANDOFF_JAHHAZA_TO_TEAM.md), [Jorell](assignment-1/handoffs/HANDOFF_JORELL_TO_TEAM.md), and [Maleka](assignment-1/handoffs/HANDOFF_MALEKA_TO_TEAM.md) | Assignment 1 revision: plan, team handoffs, and evidence |
 | `assignment-2/` | [Scenario](assignment-2/ASSIGNMENT_2_SCENARIO_OPTIONS.md), [implementation plan](assignment-2/ASSIGNMENT_2_IMPLEMENTATION_PLAN.md), [task distribution](assignment-2/ASSIGNMENT_2_TASK_DISTRIBUTION.md), [key management concepts](assignment-2/ASSIGNMENT_2_KEY_MANAGEMENT.md), [E2E evidence with screenshots](assignment-2/VERIFICATION.md), [API and storage audit](assignment-2/VERIFICATION_API_AUDIT.md) | Assignment 2 (key management): scenario, design, team tasks, and evidence |
-| `assignment-3/` | [Implementation plan](assignment-3/ASSIGNMENT_3_IMPLEMENTATION_PLAN.md), [task distribution](assignment-3/ASSIGNMENT_3_TASK_DISTRIBUTION.md) | Assignment 3 (digital signatures for KYC PDFs): proposed design and team tasks; not yet implemented |
+| `assignment-3/` | [Implementation plan](assignment-3/ASSIGNMENT_3_IMPLEMENTATION_PLAN.md), [task distribution](assignment-3/ASSIGNMENT_3_TASK_DISTRIBUTION.md), [progress](assignment-3/PROGRESS.md), [team handoff](assignment-3/TEAM_HANDOFF.md), [E2E evidence with screenshots](assignment-3/VERIFICATION.md) | Assignment 3 (digital signatures for KYC PDFs): design, team tasks, status, and evidence |
+| `decisions/` | [AES-GCM and AAD](decisions/ADR_AAD_AND_GCM.md), [digital signatures](decisions/ADR_DIGITAL_SIGNATURE.md) | Architecture decision records |
 
 ## Guides beside the code
 

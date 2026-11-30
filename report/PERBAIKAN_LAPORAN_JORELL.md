@@ -14,7 +14,7 @@ Test backend saat dicek: `pytest` → **146 passed, 1 skipped** (147 test, 14 fi
 | 4 | Kunci dibuat dengan `os.urandom(32)` | `secrets.token_bytes(32)` | `backend/kyc/main.py` (approve share) | ✅ |
 | 5 | `Cache-Control: no-store, no-cache, private` | Hanya `Cache-Control: no-store` | `main.py`, endpoint dokumen share | ✅ |
 | 6 | TTL 7 hari habis → kunci langsung dihancurkan | Kunci dihancurkan saat request **berikutnya diakses** setelah kedaluwarsa (`expire_share`), bukan oleh job terjadwal | `main.py` → `expire_share()` / `refresh_share_expiry()` | ✅ |
-| 7 | Placeholder screenshot AI masih tercetak di PDF (`has-ai-screenshot = false`) | Belum ada `ai_conversation_screenshot.jpeg` di folder A2 | — | ⚠️ tambahkan screenshot, lalu set `true` |
+| 7 | Placeholder screenshot AI masih tercetak di PDF (`has-ai-screenshot = false`) | Screenshot Claude Code (`ai_conversation_screenshot.png`) sudah ditambahkan dan `has-ai-screenshot = true`; PDF dikompilasi ulang, tetap 2 halaman | `report/KI _ Assignment 2/` | ✅ |
 
 ## Assignment 3
 
@@ -27,8 +27,8 @@ Test backend saat dicek: `pytest` → **146 passed, 1 skipped** (147 test, 14 fi
 | 5 | E01–E12 semuanya lulus | E05 (Adobe setelah CA dipercaya) belum diambil; E06 memakai OpenSSL sebagai pengganti `pdfsig` | `docs/assignment-3/screenshots/` | ✅ |
 | 6 | Vektor TypeScript vs OpenSSL dirujuk ke `make_signature_vectors.py` | Angka 30 benar, tapi asalnya dari `frontend/tests/signing-crypto.unit.mjs` (30 pesan acak vs `node:crypto`). `make_signature_vectors.py` membuat 5 vektor bersama Python↔TypeScript | `signing-crypto.unit.mjs`, `tests/fixtures/signature_vectors.json` | ✅ |
 | 7 | "Timestamps are client-asserted in CMS" | `signingTime` di CMS diisi **server** saat `prepare`, sama dengan `signed_at` | `main.py` → `cms.build_signed_attrs(..., datetime.now(timezone.utc))` | ✅ |
-| 8 | Placeholder screenshot AI masih tercetak di PDF | Belum ada screenshot di folder A3. Screenshot AI Maleka tersedia di `report/ai_conversation_maleka_1.jpg` dan `ai_conversation_maleka_2.jpg` | — | ⚠️ |
-| 9 | AI disclosure: "Antigravity IDE & ChatGPT", link ChatGPT sama persis dengan A1 dan A2 | Tidak bisa dicek dari repo | — | ⚠️ pastikan link transkripnya benar untuk A3 |
+| 8 | Placeholder screenshot AI masih tercetak di PDF | Screenshot AI (`ai_conversation_screenshot.png`) sudah ada di folder A3 dan `has-ai-screenshot = true`; PDF dikompilasi ulang, tetap 2 halaman | `report/KI _ Assignment 3/` | ✅ |
+| 9 | AI disclosure: "Antigravity IDE & ChatGPT", link ChatGPT sama persis dengan A1 dan A2 | Kepala laporan dan AI disclosure A3 sekarang menautkan transkrip Claude Code A3 di Notion (`tugas3-convo-428c81…`), bukan link ChatGPT A1/A2 | `report/KI _ Assignment 3/main.typ` | ✅ (akses publik halaman Notion belum dicek) |
 
 Sudah dicek dan **benar**: RSA-3072 e=65537, PoP 32 byte TTL 5 menit, sertifikat 2 tahun, CA key dibungkus KEK (AAD `ca-key`), slot `/Contents` 8192 byte, batas PDF 10 MB, `hmac.compare_digest`, 50 vektor Python vs pycryptodome, 7 PDF rusak di `make_tampered_pdfs.py`, audit `SIGN_*`, dan 8 status verifikasi.
 

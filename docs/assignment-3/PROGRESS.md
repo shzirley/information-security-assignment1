@@ -10,8 +10,8 @@ Status per 30 November 2026. Ringkasan apa yang sudah selesai, buktinya di mana,
 | Test otomatis | Lolos: backend 146 passed, 1 skipped; frontend `npm run test:signing` 8 passed |
 | Bukti E2E E01–E12 | 11 dari 12 ada screenshot; E05 belum |
 | Bonus pembaca PDF pihak ketiga (§3.3) | Edge sudah diuji; Adobe terpasang tapi belum diuji |
-| Laporan ≤ 2 halaman | Dipakai versi Jorell: `report/KI _ Assignment 3/main.typ` (2 halaman, klaim sudah dikoreksi); placeholder screenshot AI masih ada |
-| AI disclosure | Maleka sudah; Angela dan anggota lain belum |
+| Laporan ≤ 2 halaman | Dipakai versi Jorell: `report/KI _ Assignment 3/main.typ` (2 halaman, klaim sudah dikoreksi); screenshot AI sudah terpasang dan PDF dikompilasi ulang |
+| AI disclosure | Laporan A2 dan A3 menyebut Claude Code dan menautkan transkripnya di Notion; link percakapan AI anggota lain belum dikonfirmasi |
 
 ## Yang sudah selesai
 
@@ -72,8 +72,8 @@ Status per 30 November 2026. Ringkasan apa yang sudah selesai, buktinya di mana,
 1. **E05:** buka `signed.pdf` di Adobe, impor `ca.pem` sebagai sertifikat tepercaya, lalu screenshot status valid. Setelah itu matriks pembaca di `VERIFICATION.md` dan laporan diperbarui.
 2. **Laporan:** tim memakai versi Jorell (`report/KI _ Assignment 1 Revision`, `KI _ Assignment 2`, `KI _ Assignment 3`).
    - Klaim yang salah di A2 dan A3 sudah dikoreksi; daftarnya di `report/PERBAIKAN_LAPORAN_JORELL.md`.
-   - Placeholder screenshot AI di A2 dan A3 masih tercetak; ganti dengan screenshot asli lalu set `has-ai-screenshot = true`.
+   - ~~Placeholder screenshot AI di A2 dan A3~~ Selesai: keduanya memakai screenshot asli (`has-ai-screenshot = true`) dan PDF sudah dikompilasi ulang (2 halaman).
    - Laporan versi Maleka (`report/assignment3.typ`) sudah dihapus dari repo. Screenshot AI Maleka tetap ada di `report/ai_conversation_maleka_1.jpg` dan `ai_conversation_maleka_2.jpg`, bisa dipasang di laporan Jorell.
-3. **AI disclosure:** setiap anggota melampirkan link dan screenshot percakapan AI-nya. Teks disclosure perlu menyebut Claude Code (dipakai untuk bagian frontend, kripto awal, dan pengujian E2E di browser).
+3. **AI disclosure:** Claude Code sudah disebut di laporan A2 dan A3, dengan transkrip di Notion (A2: `tugas-3-428c81…`, A3: `tugas3-convo-428c81…`). Yang tersisa: setiap anggota memastikan link percakapan AI-nya sendiri tercantum, dan halaman Notion bisa dibuka publik.
 4. **Checklist DoD** di `ASSIGNMENT_3_IMPLEMENTATION_PLAN.md` belum dicentang.
 5. **`VERIFICATION.md` (Jorell):** tabel pembaca sudah dikoreksi. Bagian 1 dan 2 masih menyebut fakta yang tidak sesuai kode: Root CA RSA-4096 (seharusnya 3072), Next.js 14 (seharusnya 16), RSA-PSS (seharusnya PKCS#1 v1.5), Python 3.13.5 (seharusnya 3.11).

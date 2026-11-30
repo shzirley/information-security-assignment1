@@ -20,6 +20,7 @@ The Next.js frontend connects to the **FastAPI BankKYC v2 backend in live mode**
 | Stored evidence | Versioned encrypted envelopes with authenticated recovery and per-object keys |
 | Document review | Assigned reviewer preview, versioned checklists, encrypted local analysis |
 | Data sharing (Assignment 2) | Request and approval between applicants, AES-256-GCM share keys delivered as RSA-OAEP packages, browser-side private keys |
+| PDF signatures (Assignment 3) | Browser-held RSA-3072 signing keys, VELTRIX Demo CA certificates, team-written RSASSA-PKCS1-v1_5, CMS signatures embedded by incremental PDF update, in-app and `/verify` verification |
 | Laboratory | Actual measurements, raw samples, result history, and CSV exports |
 | Public deployment | Being prepared; no verified public endpoint is documented yet |
 
@@ -143,6 +144,19 @@ Access lasts 7 days and Budi can revoke it at any time; revocation and expiry de
 
 See the [scenario](docs/assignment-2/ASSIGNMENT_2_SCENARIO_OPTIONS.md), [design and tests](docs/assignment-2/ASSIGNMENT_2_IMPLEMENTATION_PLAN.md), [end-to-end evidence with screenshots](docs/assignment-2/VERIFICATION.md), and [security report](docs/verification/ASSIGNMENT_2_SECURITY_REPORT.md).
 
+## Digital signatures for KYC PDFs
+
+Assignment 3 lets an applicant sign the bank-account opening form so that the reviewer, a sharing partner, or anyone outside VELTRIX can check who signed it and that it was not changed afterwards. It keeps the Assignment 2 scenario: Budi signs his form, and the reviewer and Andi verify it.
+
+1. **Budi creates an RSA-3072 signing key in the browser** (separate from the Assignment 2 sharing key). The private key is downloaded as a `.pem` file. After a proof-of-possession challenge, the server, acting as the **VELTRIX Demo CA**, issues an X.509 certificate for the public key.
+2. **Budi signs his PDF form.** The server adds a signature field by incremental update and sends the CMS signed attributes, which contain the SHA-256 digest of the whole file except the signature slot. The browser signs them with the team's own RSASSA-PKCS1-v1_5 implementation and returns only the signature value.
+3. **The server checks the signature** against Budi's registered key, wraps it in CMS SignedData (`/adbe.pkcs7.detached`) with Budi's certificate and the CA certificate, and stores the signed PDF in the existing encrypted envelope. The server never holds Budi's private key, so it cannot sign for him.
+4. **Verification:** the assigned reviewer and Andi see the signature status in the app; anyone can upload a PDF to `/verify` and download `ca.pem`. Changing the content or appending bytes after signing is detected, both in the app and in Microsoft Edge.
+
+Key rotation keeps old signatures valid and rejects the old key for new signatures. End-to-end scenarios E01–E12 are recorded with screenshots, except E05 (a PDF reader after trusting the CA), which is still missing.
+
+See the [plan](docs/assignment-3/ASSIGNMENT_3_IMPLEMENTATION_PLAN.md), [progress summary](docs/assignment-3/PROGRESS.md), [end-to-end evidence](docs/assignment-3/VERIFICATION.md), and [design decision record](docs/decisions/ADR_DIGITAL_SIGNATURE.md).
+
 ## Cryptography laboratory
 
 The laboratory compares **AES-256-GCM, DES-CBC, RC4, and the layered pipeline** on synthetic profile, image, document, and video fixtures. It does not reuse applicant evidence.
@@ -228,7 +242,7 @@ Run backend tests from `backend/` using its virtual environment:
 .venv\Scripts\python.exe -m pytest -q
 ```
 
-To run only the Assignment 2 sharing tests, pass `tests/test_sharing_api.py tests/test_assignment2_security.py`.
+To run only the Assignment 2 sharing tests, pass `tests/test_sharing_api.py tests/test_assignment2_security.py`. The browser signing code has its own check from `frontend/`: `npm run test:signing`.
 
 On Linux/macOS, use `.venv/bin/python`. Tests use temporary SQLite databases by default. Optional MySQL tests require a **disposable test database**, because the suite resets its schema.
 
@@ -249,7 +263,7 @@ npm.cmd run build
 
 Use `npm` on Linux/macOS. The Playwright suite in `frontend/tests/flows.spec.ts` targets **browser mocks**, a mock-mode production build, and Microsoft Edge on port 3100. Run it in an isolated checkout/configuration; its results do not verify live cryptography.
 
-The full backend suite recorded **114 passed** with SQLite on 26 November 2026, including 11 Assignment 2 sharing tests; the Assignment 2 flow was also exercised end to end in a real browser ([evidence](docs/assignment-2/VERIFICATION.md)). Earlier recorded checks include live HTTP integration and applicant login/dashboard/logout in a real browser. An earlier MySQL 8.0.46 run recorded **36 passed and one SQLite-specific test skipped**. These results have stated environments and coverage; they do not verify every deployment. See [verification results and limitations](docs/verification/VERIFIKASI.md).
+The full backend suite recorded **146 passed and 1 skipped** with SQLite on 30 November 2026, including the Assignment 2 sharing and Assignment 3 signature tests; `npm run test:signing` recorded 8 passed. The Assignment 2 and Assignment 3 flows were also exercised end to end in a real browser ([Assignment 2 evidence](docs/assignment-2/VERIFICATION.md), [Assignment 3 evidence](docs/assignment-3/VERIFICATION.md)). Earlier recorded checks include live HTTP integration and applicant login/dashboard/logout in a real browser. An earlier MySQL 8.0.46 run recorded **36 passed and one SQLite-specific test skipped**. These results have stated environments and coverage; they do not verify every deployment. See [verification results and limitations](docs/verification/VERIFIKASI.md).
 
 ## Deployment status
 
@@ -285,7 +299,12 @@ docs/
   references/              Assignment images and original brand board
   assignment-1/            Revision plan, handoffs, and E2E evidence
   assignment-2/            Key-management scenario, plan, tasks, and E2E evidence
-  assignment-3/            Digital-signature plan and task distribution
+  assignment-3/            Digital-signature plan, tasks, progress, handoff, and E2E evidence
+report/
+  KI _ Assignment 1 Revision/, KI _ Assignment 2/, KI _ Assignment 3/
+                           Final two-page Typst reports (Jorell's versions) with compiled PDFs and AI transcripts
+  PERBAIKAN_LAPORAN_JORELL.md, ASAL_KESALAHAN_LAPORAN_JORELL.md
+                           Corrections made to the Assignment 2 and 3 reports, and where the errors came from
 launcher.py                Local setup and service startup
 start.bat / start.sh       Platform-specific launcher entry points
 ```
@@ -307,6 +326,9 @@ Start with the [documentation index](docs/README.md) for the recommended reading
 | [Security Lead Handoff](docs/assignment-1/handoffs/HANDOFF_MALEKA_TO_TEAM.md) | Cryptography implementation, in-memory preview, document verification, and lab benchmark |
 | [Assignment 2 evidence](docs/assignment-2/VERIFICATION.md) | Key-management and data-sharing E2E results with screenshots |
 | [Assignment 2 security report](docs/verification/ASSIGNMENT_2_SECURITY_REPORT.md) | Hybrid encryption design, threat model, and security test results |
-| [Assignment 3 plan](docs/assignment-3/ASSIGNMENT_3_IMPLEMENTATION_PLAN.md) | Digital signatures for KYC PDFs: design, tests, and open decisions (not yet implemented) |
+| [Assignment 3 plan](docs/assignment-3/ASSIGNMENT_3_IMPLEMENTATION_PLAN.md) | Digital signatures for KYC PDFs: design, tests, and decisions |
+| [Assignment 3 progress](docs/assignment-3/PROGRESS.md) | What is done, where the evidence is, and what is still missing |
+| [Assignment 3 evidence](docs/assignment-3/VERIFICATION.md) | E01–E12 signing and verification results with screenshots |
+| [Report corrections](report/PERBAIKAN_LAPORAN_JORELL.md) | Claims corrected in the final Assignment 2 and 3 reports |
 
-The coursework submission also requires meaningful Git history, a report of at most two A4 pages explaining the scenario and design decisions, interpreted experimental results, and the actual AI conversation link and screenshot when AI assistance is used.
+The coursework submission also requires meaningful Git history, a report of at most two A4 pages explaining the scenario and design decisions, interpreted experimental results, and the actual AI conversation link and screenshot when AI assistance is used. The final reports are in `report/`, one folder per assignment, each with `main.typ`, the compiled `main.pdf`, and the AI conversation evidence.

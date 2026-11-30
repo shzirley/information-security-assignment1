@@ -3,7 +3,7 @@
 **Tanggal Uji:** 28–29 November 2026  
 **Penanggung Jawab QA & PDF Engineering:** Jorell (`J3-PDF-01`, `J3-PDF-02`, `J3-QA-03`, `J3-QA-04`, `J3-QA-05`)  
 **Skenario Bisnis:** Pembukaan Rekening Organisasi HIMA Informatika (melanjutkan alur Assignment 2). Pemohon (Budi, `budi`) menandatangani formulir pembukaan rekening digital dengan kunci privat RSA di browser; Verifikator Bank (`reviewer1`) dan Mitra Berbagi (`andi`) memverifikasi keabsahan tanda tangan secara independen; Citra (`citra`) menyimulasikan upaya pemalsuan identitas.  
-**Rencana Uji & Acuan:** §3 pada [Rencana Pengerjaan](ASSIGNMENT_3_IMPLEMENTATION_PLAN.md#3-pengujian) & [Rencana Kerja Jorell](JORELL_IMPLEMENTATION_PLAN.md)
+**Rencana Uji & Acuan:** §3 pada [Rencana Pengerjaan](ASSIGNMENT_3_IMPLEMENTATION_PLAN.md#3-pengujian) & [Pembagian Tugas (bagian Jorell)](ASSIGNMENT_3_TASK_DISTRIBUTION.md)
 
 ---
 

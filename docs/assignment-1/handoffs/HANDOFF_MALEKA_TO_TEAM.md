@@ -221,7 +221,7 @@ Melanjutkan Backend API Assignment 2 yang telah dibangun oleh Jahhaza (`backend/
 
 ### D. M-A2-04: Laporan Keamanan Assignment 2
 
-* Dokumentasi arsitektur enkripsi hibrida, *threat model* distribusi kunci *out-of-band*, dan tabel hasil pengujian aktual tersedia di [`docs/verification/ASSIGNMENT_2_SECURITY_REPORT.md`](docs/verification/ASSIGNMENT_2_SECURITY_REPORT.md).
+* Dokumentasi arsitektur enkripsi hibrida, *threat model* distribusi kunci *out-of-band*, dan tabel hasil pengujian aktual tersedia di [`docs/verification/ASSIGNMENT_2_SECURITY_REPORT.md`](../../verification/ASSIGNMENT_2_SECURITY_REPORT.md).
 
 ### E. Perintah Verifikasi Assignment 2 (Windows)
 
