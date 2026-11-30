@@ -73,7 +73,7 @@ Status per 30 November 2026. Ringkasan apa yang sudah selesai, buktinya di mana,
 2. **Laporan:** tim memakai versi Jorell (`report/KI _ Assignment 1 Revision`, `KI _ Assignment 2`, `KI _ Assignment 3`).
    - Klaim yang salah di A2 dan A3 sudah dikoreksi; daftarnya di `report/PERBAIKAN_LAPORAN_JORELL.md`.
    - Placeholder screenshot AI di A2 dan A3 masih tercetak; ganti dengan screenshot asli lalu set `has-ai-screenshot = true`.
-   - `report/assignment3.typ` (versi Maleka) tidak dipakai, tetapi gambar AI Maleka di sana bisa dipindahkan ke laporan Jorell.
+   - Laporan versi Maleka (`report/assignment3.typ`) sudah dihapus dari repo. Screenshot AI Maleka tetap ada di `report/ai_conversation_maleka_1.jpg` dan `ai_conversation_maleka_2.jpg`, bisa dipasang di laporan Jorell.
 3. **AI disclosure:** setiap anggota melampirkan link dan screenshot percakapan AI-nya. Teks disclosure perlu menyebut Claude Code (dipakai untuk bagian frontend, kripto awal, dan pengujian E2E di browser).
 4. **Checklist DoD** di `ASSIGNMENT_3_IMPLEMENTATION_PLAN.md` belum dicentang.
 5. **`VERIFICATION.md` (Jorell):** tabel pembaca sudah dikoreksi. Bagian 1 dan 2 masih menyebut fakta yang tidak sesuai kode: Root CA RSA-4096 (seharusnya 3072), Next.js 14 (seharusnya 16), RSA-PSS (seharusnya PKCS#1 v1.5), Python 3.13.5 (seharusnya 3.11).

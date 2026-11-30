@@ -27,11 +27,11 @@ Test backend saat dicek: `pytest` → **146 passed, 1 skipped** (147 test, 14 fi
 | 5 | E01–E12 semuanya lulus | E05 (Adobe setelah CA dipercaya) belum diambil; E06 memakai OpenSSL sebagai pengganti `pdfsig` | `docs/assignment-3/screenshots/` | ✅ |
 | 6 | Vektor TypeScript vs OpenSSL dirujuk ke `make_signature_vectors.py` | Angka 30 benar, tapi asalnya dari `frontend/tests/signing-crypto.unit.mjs` (30 pesan acak vs `node:crypto`). `make_signature_vectors.py` membuat 5 vektor bersama Python↔TypeScript | `signing-crypto.unit.mjs`, `tests/fixtures/signature_vectors.json` | ✅ |
 | 7 | "Timestamps are client-asserted in CMS" | `signingTime` di CMS diisi **server** saat `prepare`, sama dengan `signed_at` | `main.py` → `cms.build_signed_attrs(..., datetime.now(timezone.utc))` | ✅ |
-| 8 | Placeholder screenshot AI masih tercetak di PDF | Belum ada screenshot di folder A3. Laporan A3 Maleka (`report/assignment3.typ`) sudah memakai `ai_conversation_maleka_1/2.jpg` | — | ⚠️ |
+| 8 | Placeholder screenshot AI masih tercetak di PDF | Belum ada screenshot di folder A3. Screenshot AI Maleka tersedia di `report/ai_conversation_maleka_1.jpg` dan `ai_conversation_maleka_2.jpg` | — | ⚠️ |
 | 9 | AI disclosure: "Antigravity IDE & ChatGPT", link ChatGPT sama persis dengan A1 dan A2 | Tidak bisa dicek dari repo | — | ⚠️ pastikan link transkripnya benar untuk A3 |
 
 Sudah dicek dan **benar**: RSA-3072 e=65537, PoP 32 byte TTL 5 menit, sertifikat 2 tahun, CA key dibungkus KEK (AAD `ca-key`), slot `/Contents` 8192 byte, batas PDF 10 MB, `hmac.compare_digest`, 50 vektor Python vs pycryptodome, 7 PDF rusak di `make_tampered_pdfs.py`, audit `SIGN_*`, dan 8 status verifikasi.
 
-## Yang perlu diputuskan tim
+## Keputusan tim
 
-Ada **dua** laporan A3: punya Maleka (`report/assignment3.typ`) dan punya Jorell (`report/KI _ Assignment 3/main.typ`). Tentukan mana yang dikumpulkan. Laporan Maleka juga perlu dicek dengan cara yang sama sebelum dikumpulkan.
+Laporan yang dipakai adalah versi Jorell (`report/KI _ Assignment 1 Revision`, `KI _ Assignment 2`, `KI _ Assignment 3`). Laporan A3 versi Maleka sudah dihapus dari repo.
